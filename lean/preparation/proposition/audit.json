@@ -1,0 +1,85 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "At ℓ = 5 the endpoint is 90. Table 1 gives 80 at (5,4), which lies outside the reviewed range.",
+      "clause": "consecutive-exact-value",
+      "conclusion": "Forcing at the stated positive endpoint and failure at all smaller endpoints together give the exact least endpoint.",
+      "definitions": "The first argument has ℓ+1 additive inputs and the second has ℓ reciprocal inputs. The forcing predicate uses these same lengths.",
+      "dependencies": "The paper’s definition of the least positive endpoint justifies reading the two conjuncts as equality. The pinned Lean theorem supplies both.",
+      "hypotheses": "The lower limit ℓ ≥ 5 is the only arity hypothesis. The consecutive relation is built into the additive list length.",
+      "nonvacuity": "There are admissible arities starting at ℓ = 5. The proposed endpoint is positive for each such arity.",
+      "quantifiers": "The universal binder ranges over all natural ℓ with 5 ≤ ℓ, exactly the integers in the manuscript’s range.",
+      "scope_and_credit": "Gaiser and Zavhorodko pose the allowed-value question. TrureTuring selects h = ℓ−2 and proves the exact consecutive endpoint.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At ℓ = 5 a red solution has six inputs. Values can coincide at different list positions.",
+      "clause": "additive-equation",
+      "conclusion": "The total of the ℓ+1 inputs equals the right-hand value, which is the manuscript’s L_k equation.",
+      "definitions": "The finite sum over the k inputs is x.sum with k specialised to ℓ+1 in the list length condition.",
+      "dependencies": "Section 1 supplies the equation and permits repeats. Lean uses natural addition and List.sum for the finite sum.",
+      "hypotheses": "The companion membership and colour tests require every summand and y to be positive, at most the endpoint and red.",
+      "nonvacuity": "A list of length ℓ+1 has actual input positions, and the existential solution specifies an output y.",
+      "quantifiers": "The red disjunct existentially chooses a list x and right-hand entry y for the given endpoint and colouring.",
+      "scope_and_credit": "The authors’ L_k is preserved with y as a renamed output. The consecutive length is the scope of the TrureTuring result.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Zero denominators are excluded by InColour, so total rational division has no effect on admissible witnesses.",
+      "clause": "reciprocal-equation",
+      "conclusion": "The sum of the ℓ reciprocals equals the reciprocal of v, with the designated blue condition on the same entries.",
+      "definitions": "Mapping each denominator to its reciprocal in ℚ and summing the resulting list gives the manuscript’s finite reciprocal sum.",
+      "dependencies": "Section 1 supplies the reciprocal equation. In the target the natural denominators are coerced into ℚ before division.",
+      "hypotheses": "The interval and colour conditions apply to every input denominator and to v. All denominators must be positive.",
+      "nonvacuity": "The blue list has at least five positions, and a solution in the interval contains a positive output denominator.",
+      "quantifiers": "The blue disjunct existentially chooses ℓ input denominators and an output denominator for the given endpoint and colouring.",
+      "scope_and_credit": "The authors’ U_ℓ is preserved by renaming variables. The consecutive threshold theorem uses exactly this reciprocal equation.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Both endpoints 1 and n are eligible at positive n. At n = 0 neither disjunct can supply a right-hand entry.",
+      "clause": "interval-colours-and-repetitions",
+      "conclusion": "A red additive solution or blue reciprocal solution has every value inside the finite interval and of its prescribed colour.",
+      "definitions": "The interval consists of positive naturals at most n. The Boolean values true and false represent red and blue respectively.",
+      "dependencies": "The definitions of interval and monochromatic solution are in §1. Neither list has a distinctness constraint.",
+      "hypotheses": "The interval and colour tests apply to outputs y and v as well as all inputs. Lists permit repeated values and the reciprocal equation uses ℚ.",
+      "nonvacuity": "Every interval colouring extends to a total Boolean colouring by assigning arbitrary values outside the interval.",
+      "quantifiers": "The target quantifies over all colourings and checks each input and the right-hand entry of the chosen solution.",
+      "scope_and_credit": "The paper supplies the interval, colour and repetition conventions. The Lean target instantiates these with Boolean colour values.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At ℓ = 5 the forcing obligation includes every colouring up to 90 and admits solution entries equal to 90.",
+      "clause": "forcing-at-endpoint",
+      "conclusion": "At this endpoint each colouring has at least one red additive solution or at least one blue reciprocal solution.",
+      "definitions": "The forcing predicate is a disjunction of the two existential monochromatic solutions with their prescribed arities.",
+      "dependencies": "Restriction and arbitrary extension identify the colourings tested in Lean with the colourings of the paper’s interval.",
+      "hypotheses": "The endpoint is exactly 3ℓ(ℓ+1), and the colouring is arbitrary on the positive integers up to that endpoint.",
+      "nonvacuity": "The endpoint is positive, and interval colourings exist, including the constant red and constant blue colourings.",
+      "quantifiers": "For every ℓ ≥ 5 the first conjunct quantifies over every colouring of the specified endpoint interval.",
+      "scope_and_credit": "Forcing at this endpoint is the upper-bound obligation of the TrureTuring result in the paper’s off-diagonal framework.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At zero either constant colouring shows failure because positivity and x ≤ 0 are incompatible for the two output entries.",
+      "clause": "failure-below-endpoint",
+      "conclusion": "Every smaller positive endpoint admits a colouring avoiding both equations, establishing minimality of the forcing endpoint.",
+      "definitions": "Negating the universal forcing predicate gives a colouring for which both monochromatic solution existentials fail.",
+      "dependencies": "Classical quantifier negation gives the avoiding colouring. Restriction to the interval preserves each solution test.",
+      "hypotheses": "The manuscript uses a strict upper bound and positive n. Lean includes zero, where the positive interval is empty.",
+      "nonvacuity": "There are smaller positive endpoints for every eligible ℓ, including 1 and the predecessor of the claimed endpoint.",
+      "quantifiers": "For every ℓ ≥ 5 and every smaller natural n, the avoiding colouring obtained by negating forcing may depend on ℓ and n.",
+      "scope_and_credit": "This is the lower-bound obligation of the pinned TrureTuring theorem. The paper’s definition requires the least positive forcing endpoint.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "e78a25690748461cfeccfd63750555b819fcde58ccdd53f88b0c252b843023b9",
+  "repository": "lean4human/L4H-20261210-031914-19D6-GaiserZavhorodkoConsecutiveArities",
+  "reviewer_operation": "site-review-yrtBRX4-0nBw7HQAnEohfV958mBKMP81903-8IQ8Ues",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The six clauses cover the arity and exact value, both equation definitions, all input and output conditions, repeated entries, rational reciprocals, forcing at N and failure at every smaller endpoint. The additional Lean endpoint zero has an empty positive interval. Section 1 of arXiv:2612.02949v1 supplies the definitions and §5, Open Problem 5.2, supplies the allowed-value question. The credited TrureTuring declaration gives the precise consecutive value and discharges both endpoint obligations.",
+  "source_digest": "bf392b274177410c94a5d09ec8b44d539d273dfecd6785c2efde6a18f2c76ed0",
+  "target_id": "proposition"
+}

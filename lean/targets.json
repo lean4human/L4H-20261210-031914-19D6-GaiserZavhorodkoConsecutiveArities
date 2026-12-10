@@ -24,6 +24,30 @@
           "value": "当 $k=\\ell+1$ 且 $\\ell\\ge 5$ 时，这个精确阈值在开放问题 5.2 的允许值中选定了 $k\\ell$ 的第三个正整数倍，对应 $h=\\ell-2$，并确定了能同时避开两种指定颜色的解的区间最大长度。"
         }
       },
+      "review": {
+        "boundary_cases": "The minimum arity is ℓ = 5. Lean includes n = 0 in the minimality clause, where both existential solutions fail because the positive interval is empty.",
+        "correspondence": {
+          "conclusion": "For each ℓ ≥ 5, every colouring at N = 3ℓ(ℓ+1) contains a prescribed solution, and every smaller positive endpoint permits avoiding both.",
+          "correspondence": "Every interval colouring extends to a Boolean colouring on the naturals, and the solution tests only use interval entries. Exact list lengths preserve arities and permit repeated values.",
+          "definitions": "The additive solution uses a length-(ℓ+1) list with sum y. The reciprocal solution uses a length-ℓ list with reciprocal sum 1/v over ℚ. Each entry, including its output, lies in the interval with the indicated colour.",
+          "hypotheses": "The Lean binder is ℓ : ℕ with 5 ≤ ℓ, exactly the integer range specified. The additive arity is ℓ+1 and the interval colouring is arbitrary.",
+          "reviewer": "site-review-yrtBRX4-0nBw7HQAnEohfV958mBKMP81903-8IQ8Ues",
+          "scope": "This exact endpoint strengthens the parameter restriction of the authors’ allowed-value question by identifying h = ℓ−2. TrureTuring supplies the exact result for this consecutive range.",
+          "source_statement": "The manuscript asks for the exact value 3ℓ(ℓ+1) for consecutive arities with ℓ ≥ 5. The paper’s Open Problem 5.2 asks whether for every k > ℓ ≥ 3 some integer 1 ≤ h ≤ ℓ gives kℓ(ℓ−h+1)."
+        },
+        "dependencies": "The target uses Mathlib rationals and list sums. The proof wrapper uses the pinned TrureTuring theorem and its HasRed and InColour definitions. The paper establishes existence on the definition domain in Theorem 2.6.",
+        "domains": "Arity, endpoints and entries are natural numbers, with each admissible entry between 1 and n inclusive. The two colours use Bool and the reciprocal equality uses ℚ.",
+        "evidence": {
+          "audit_sha256": "6abc36d90a28958c533040b1fe10bd0d78731cf7a4643ccb9313d6385fffbdbc",
+          "owner_pull_request": 1,
+          "proposal_sha256": "e78a25690748461cfeccfd63750555b819fcde58ccdd53f88b0c252b843023b9"
+        },
+        "nonvacuity": "The endpoint is positive for every eligible ℓ, and its interval admits colourings. The forcing conjunct provides existence of an endpoint, with the avoidance conjunct giving minimality.",
+        "preparer": "site-publication-d9b3f87f4e0d97ec3b356786d2e23ca5944dffc7",
+        "reviewer": "site-review-yrtBRX4-0nBw7HQAnEohfV958mBKMP81903-8IQ8Ues",
+        "source_sha256": "bf392b274177410c94a5d09ec8b44d539d273dfecd6785c2efde6a18f2c76ed0",
+        "target_digest": "8d486e81d8718bb7f9f23a85a0c679965f8fc014bf386c534558add899d18cb7"
+      },
       "source": {
         "authors": [
           "Collier Gaiser",
@@ -35,7 +59,7 @@
         "revision": "d9b3f87f4e0d97ec3b356786d2e23ca5944dffc7",
         "sha256": "bf392b274177410c94a5d09ec8b44d539d273dfecd6785c2efde6a18f2c76ed0"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "8d486e81d8718bb7f9f23a85a0c679965f8fc014bf386c534558add899d18cb7"
     }
   }
