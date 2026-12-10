@@ -1,0 +1,106 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Prove that for every integer $\\ell\\ge 5$,\n$$\nf(L_{\\ell+1},U_\\ell)=3\\ell(\\ell+1).\n$$",
+      "id": "consecutive-exact-value",
+      "lean_fragment": "∀ ℓ : ℕ, 5 ≤ ℓ →\n    forces ℓ (3 * ℓ * (ℓ + 1)) ∧\n      ∀ n < 3 * ℓ * (ℓ + 1), ¬ forces ℓ n",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "let $L_k$ be the equation $\\sum_{i=1}^{k}x_i=y$",
+      "id": "additive-equation",
+      "lean_fragment": "x.length = ℓ + 1 ∧ x.sum = y",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "let $U_\\ell$ be the equation $\\sum_{i=1}^{\\ell}1/u_i=1/v$",
+      "id": "reciprocal-equation",
+      "lean_fragment": "u.length = ℓ ∧\n        (u.map fun d : ℕ => (1 : ℚ) / d).sum = (1 : ℚ) / v",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Every input and the right-hand entry of a solution belong to the coloured interval and have the indicated colour. Entries may repeat. The reciprocal equation is an equality of rational numbers.",
+      "id": "interval-colours-and-repetitions",
+      "lean_fragment": "0 < x ∧ x ≤ n ∧ colour x = b",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Thus every colouring at $n=3\\ell(\\ell+1)$ must contain one of the prescribed solutions",
+      "id": "forcing-at-endpoint",
+      "lean_fragment": "forces ℓ (3 * ℓ * (ℓ + 1))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "for every positive integer $n<3\\ell(\\ell+1)$ there must be a colouring of $[1,n]$ that avoids both.",
+      "id": "failure-below-endpoint",
+      "lean_fragment": "∀ n < 3 * ℓ * (ℓ + 1), ¬ forces ℓ n",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-d9b3f87f4e0d97ec3b356786d2e23ca5944dffc7",
+  "reading": {
+    "en": {
+      "contribution": "For every ℓ ≥ 5 with k = ℓ+1, the exact threshold determines the value from the family in Open Problem 5.2 by selecting h = ℓ−2.",
+      "credit": "Collier Gaiser and Mykyta Zavhorodko posed Open Problem 5.2 in arXiv:2612.02949v1. TrureTuring established the consecutive exact threshold in GaiserZavhorodko.exactEndpointConsecutive.",
+      "motivation": "The exact Rado number identifies the first interval where the two designated monochromatic equations cannot both be avoided.",
+      "statement": "For integers $k,\\ell\\ge 2$, let $L_k$ be the equation $\\sum_{i=1}^{k}x_i=y$ and let $U_\\ell$ be the equation $\\sum_{i=1}^{\\ell}1/u_i=1/v$. Define $f(L_k,U_\\ell)$ to be the least positive integer $n$ such that every red–blue colouring of $[1,n]=\\{1,\\ldots,n\\}$ contains a red solution to $L_k$ or a blue solution to $U_\\ell$.\n\nProve that for every integer $\\ell\\ge 5$,\n$$\nf(L_{\\ell+1},U_\\ell)=3\\ell(\\ell+1).\n$$\n\nThus every colouring at $n=3\\ell(\\ell+1)$ must contain one of the prescribed solutions, and for every positive integer $n<3\\ell(\\ell+1)$ there must be a colouring of $[1,n]$ that avoids both.",
+      "title": "Exact off-diagonal Rado numbers for k = ℓ + 1, ℓ ≥ 5 (Gaiser–Zavhorodko, Open Problem 5.2)"
+    },
+    "zh": {
+      "contribution": "本题确定 k = ℓ+1 且 ℓ ≥ 5 时的精确端点。在开放问题 5.2 的候选值中，该范围由 h = ℓ−2 实现。",
+      "credit": "Collier Gaiser 与 Mykyta Zavhorodko 在 arXiv:2612.02949v1 提出开放问题 5.2。相邻参数的精确端点由 TrureTuring 的固定声明 GaiserZavhorodko.exactEndpointConsecutive 给出。",
+      "motivation": "精确的非对角拉多数给出首个无法同时避开两种指定单色解的区间端点。",
+      "statement": "对整数 $k,\\ell\\ge 2$，令 $L_k$ 为方程 $\\sum_{i=1}^{k}x_i=y$，令 $U_\\ell$ 为方程 $\\sum_{i=1}^{\\ell}1/u_i=1/v$。如果对 $[1,n]=\\{1,\\ldots,n\\}$ 的每一种红蓝染色，都存在 $L_k$ 的红色解或 $U_\\ell$ 的蓝色解，则称 $n$ 为一个必现端点。令 $f(L_k,U_\\ell)$ 为最小的正整数必现端点。\n\n证明对每个整数 $\\ell\\ge 5$，都有\n$$\nf(L_{\\ell+1},U_\\ell)=3\\ell(\\ell+1).\n$$\n\n也就是说，当 $n=3\\ell(\\ell+1)$ 时，每种染色都必须出现上述两种解之一。对每个满足 $n<3\\ell(\\ell+1)$ 的正整数 $n$，都存在一种同时避开这两种解的染色。",
+      "title": "Gaiser–Zavhorodko 开放问题 5.2 的非对角拉多数精确值（k = ℓ + 1，ℓ ≥ 5）"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-031914-19D6-GaiserZavhorodkoConsecutiveArities",
+  "review_scope": {
+    "boundary_cases": "The minimum arity is ℓ = 5. Lean includes n = 0 in the minimality clause, where both existential solutions fail because the positive interval is empty.",
+    "correspondence": {
+      "conclusion": "For each ℓ ≥ 5, every colouring at N = 3ℓ(ℓ+1) contains a prescribed solution, and every smaller positive endpoint permits avoiding both.",
+      "correspondence": "Every interval colouring extends to a Boolean colouring on the naturals, and the solution tests only use interval entries. Exact list lengths preserve arities and permit repeated values.",
+      "definitions": "The additive solution uses a length-(ℓ+1) list with sum y. The reciprocal solution uses a length-ℓ list with reciprocal sum 1/v over ℚ. Each entry, including its output, lies in the interval with the indicated colour.",
+      "hypotheses": "The Lean binder is ℓ : ℕ with 5 ≤ ℓ, exactly the integer range specified. The additive arity is ℓ+1 and the interval colouring is arbitrary.",
+      "reviewer": "site-review-yrtBRX4-0nBw7HQAnEohfV958mBKMP81903-8IQ8Ues",
+      "scope": "This exact endpoint strengthens the parameter restriction of the authors’ allowed-value question by identifying h = ℓ−2. TrureTuring supplies the exact result for this consecutive range.",
+      "source_statement": "The manuscript asks for the exact value 3ℓ(ℓ+1) for consecutive arities with ℓ ≥ 5. The paper’s Open Problem 5.2 asks whether for every k > ℓ ≥ 3 some integer 1 ≤ h ≤ ℓ gives kℓ(ℓ−h+1)."
+    },
+    "dependencies": "The target uses Mathlib rationals and list sums. The proof wrapper uses the pinned TrureTuring theorem and its HasRed and InColour definitions. The paper establishes existence on the definition domain in Theorem 2.6.",
+    "domains": "Arity, endpoints and entries are natural numbers, with each admissible entry between 1 and n inclusive. The two colours use Bool and the reciprocal equality uses ℚ.",
+    "nonvacuity": "The endpoint is positive for every eligible ℓ, and its interval admits colourings. The forcing conjunct provides existence of an endpoint, with the avoidance conjunct giving minimality.",
+    "preparer": "site-publication-d9b3f87f4e0d97ec3b356786d2e23ca5944dffc7",
+    "reviewer": "site-review-yrtBRX4-0nBw7HQAnEohfV958mBKMP81903-8IQ8Ues",
+    "source_sha256": "bf392b274177410c94a5d09ec8b44d539d273dfecd6785c2efde6a18f2c76ed0",
+    "target_digest": "8d486e81d8718bb7f9f23a85a0c679965f8fc014bf386c534558add899d18cb7"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Collier Gaiser",
+      "Mykyta Zavhorodko"
+    ],
+    "locator": "arXiv:2612.02949v1, §5, Open Problem 5.2, printed p. 16, restricted to k = ℓ + 1 and ℓ ≥ 5.",
+    "path": "README.md",
+    "prior_credit": "Gaiser and Zavhorodko give the consecutive values $f(L_4,U_3)=36$ and $f(L_5,U_4)=80$ in Table 1. Their Theorem 3.3 gives $f(L_k,U_\\ell)=k\\ell^2$ for fixed $\\ell$ and sufficiently large $k$, corresponding to $h=1$ within the domain of Open Problem 5.2. TrureTuring proves the full consecutive range $k=\\ell+1$, $\\ell\\ge 5$ in the cited Lean declaration.",
+    "revision": "d9b3f87f4e0d97ec3b356786d2e23ca5944dffc7",
+    "sha256": "bf392b274177410c94a5d09ec8b44d539d273dfecd6785c2efde6a18f2c76ed0"
+  },
+  "source_digest": "bf392b274177410c94a5d09ec8b44d539d273dfecd6785c2efde6a18f2c76ed0",
+  "sources": {
+    "README.md": {
+      "sha256": "bf392b274177410c94a5d09ec8b44d539d273dfecd6785c2efde6a18f2c76ed0"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.Data.Rat.Lemmas\nimport Mathlib.Algebra.BigOperators.Group.List.Basic\n\n/-- Gaiser–Zavhorodko Open Problem 5.2 for consecutive arities with `ℓ ≥ 5`.\nThe least forcing endpoint is `3 * ℓ * (ℓ + 1)`. -/\ndef wishpool_target_prop : Prop :=\n  let inColour (n : ℕ) (colour : ℕ → Bool) (b : Bool) (x : ℕ) : Prop :=\n    0 < x ∧ x ≤ n ∧ colour x = b\n  let forces (ℓ n : ℕ) : Prop :=\n    ∀ colour : ℕ → Bool,\n      (∃ (x : List ℕ) (y : ℕ), x.length = ℓ + 1 ∧ x.sum = y ∧\n        (∀ a ∈ x, inColour n colour true a) ∧ inColour n colour true y) ∨\n      (∃ (u : List ℕ) (v : ℕ), u.length = ℓ ∧\n        (u.map fun d : ℕ => (1 : ℚ) / d).sum = (1 : ℚ) / v ∧\n        (∀ d ∈ u, inColour n colour false d) ∧ inColour n colour false v)\n  ∀ ℓ : ℕ, 5 ≤ ℓ →\n    forces ℓ (3 * ℓ * (ℓ + 1)) ∧\n      ∀ n < 3 * ℓ * (ℓ + 1), ¬ forces ℓ n\n",
+    "state": "preparing",
+    "target_digest": "8d486e81d8718bb7f9f23a85a0c679965f8fc014bf386c534558add899d18cb7"
+  },
+  "target_id": "proposition"
+}
