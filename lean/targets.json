@@ -9,5 +9,34 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261210-031914-19D6-GaiserZavhorodkoConsecutiveArities",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "For integers $k,\\ell\\ge 2$, let $L_k$ be the equation $\\sum_{i=1}^{k}x_i=y$ and let $U_\\ell$ be the equation $\\sum_{i=1}^{\\ell}1/u_i=1/v$. Define $f(L_k,U_\\ell)$ to be the least positive integer $n$ such that every red–blue colouring of $[1,n]=\\{1,\\ldots,n\\}$ contains a red solution to $L_k$ or a blue solution to $U_\\ell$.\n\nProve that for every integer $\\ell\\ge 5$,\n$$\nf(L_{\\ell+1},U_\\ell)=3\\ell(\\ell+1).\n$$\n\nThus every colouring at $n=3\\ell(\\ell+1)$ must contain one of the prescribed solutions, and for every positive integer $n<3\\ell(\\ell+1)$ there must be a colouring of $[1,n]$ that avoids both.",
+          "title": "Exact off-diagonal Rado numbers for k = ℓ + 1, ℓ ≥ 5 (Gaiser–Zavhorodko, Open Problem 5.2)",
+          "value": "The exact threshold selects the third positive multiple of $k\\ell$ from the values allowed by Open Problem 5.2 when $k=\\ell+1$ and $\\ell\\ge 5$. It gives the witness $h=\\ell-2$ and determines exactly how long a colouring can avoid both equations."
+        },
+        "zh": {
+          "statement": "对整数 $k,\\ell\\ge 2$，令 $L_k$ 为方程 $\\sum_{i=1}^{k}x_i=y$，令 $U_\\ell$ 为方程 $\\sum_{i=1}^{\\ell}1/u_i=1/v$。如果对 $[1,n]=\\{1,\\ldots,n\\}$ 的每一种红蓝染色，都存在 $L_k$ 的红色解或 $U_\\ell$ 的蓝色解，则称 $n$ 为一个必现端点。令 $f(L_k,U_\\ell)$ 为最小的正整数必现端点。\n\n证明对每个整数 $\\ell\\ge 5$，都有\n$$\nf(L_{\\ell+1},U_\\ell)=3\\ell(\\ell+1).\n$$\n\n也就是说，当 $n=3\\ell(\\ell+1)$ 时，每种染色都必须出现上述两种解之一。对每个满足 $n<3\\ell(\\ell+1)$ 的正整数 $n$，都存在一种同时避开这两种解的染色。",
+          "title": "Gaiser–Zavhorodko 开放问题 5.2 的非对角拉多数精确值（k = ℓ + 1，ℓ ≥ 5）",
+          "value": "当 $k=\\ell+1$ 且 $\\ell\\ge 5$ 时，这个精确阈值在开放问题 5.2 的允许值中选定了 $k\\ell$ 的第三个正整数倍，对应 $h=\\ell-2$，并确定了能同时避开两种指定颜色的解的区间最大长度。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Collier Gaiser",
+          "Mykyta Zavhorodko"
+        ],
+        "locator": "arXiv:2612.02949v1, §5, Open Problem 5.2, printed p. 16, restricted to k = ℓ + 1 and ℓ ≥ 5.",
+        "path": "README.md",
+        "prior_credit": "Gaiser and Zavhorodko give the consecutive values $f(L_4,U_3)=36$ and $f(L_5,U_4)=80$ in Table 1. Their Theorem 3.3 gives $f(L_k,U_\\ell)=k\\ell^2$ for fixed $\\ell$ and sufficiently large $k$, corresponding to $h=1$ within the domain of Open Problem 5.2. TrureTuring proves the full consecutive range $k=\\ell+1$, $\\ell\\ge 5$ in the cited Lean declaration.",
+        "revision": "d9b3f87f4e0d97ec3b356786d2e23ca5944dffc7",
+        "sha256": "bf392b274177410c94a5d09ec8b44d539d273dfecd6785c2efde6a18f2c76ed0"
+      },
+      "state": "preparing",
+      "target_digest": "8d486e81d8718bb7f9f23a85a0c679965f8fc014bf386c534558add899d18cb7"
+    }
+  }
 }
